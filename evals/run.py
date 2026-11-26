@@ -74,7 +74,7 @@ def run_system(name: str, decide: Callable[[Any, list[Any]], dict], ws: dataset.
                 d = to_dict(decide(e, history))
                 wall = (time.perf_counter() - t0) * 1000
                 new = TELEMETRY.metrics[k:]
-                if "agent_error" not in (d.get("safety_flags") or []) or attempt > retries:
+                if not ({"agent_error", "llm_degraded"} & set(d.get("safety_flags") or [])) or attempt > retries:
                     break
                 wait = 30.0 * attempt  # most failures on free tiers are 429s: back off and retry the event
                 print(f"[{name}] {e.id} failed ({d['action'].get('rationale', '')[:80]}), retry in {wait:.0f}s", flush=True)
@@ -86,6 +86,7 @@ def run_system(name: str, decide: Callable[[Any, list[Any]], dict], ws: dataset.
                 "input_tokens": sum(x.input_tokens for x in new),
                 "output_tokens": sum(x.output_tokens for x in new),
                 "cost_usd": sum(x.cost_usd for x in new),
+                "error_kinds": sorted({(x.error or "")[:60] for x in new if not x.ok}),
                 "providers": sorted({f"{x.provider}:{x.model}" for x in new if x.step.startswith("llm:")}),
             }
             rec = {"decision": d, "meta": m}

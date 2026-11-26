@@ -27,6 +27,7 @@ def generate_briefing(
     meetings = [p for p in pairs if p[1].category == "meeting"]
     threats = [p for p in pairs if p[1].category == "phishing" or "prompt_injection" in p[1].safety_flags]
     fyi = [p for p in pairs if p[1].category == "fyi"]
+    review = [p for p in pairs if {"agent_error", "llm_degraded"} & set(p[1].safety_flags)]
     counts = Counter(d.category for _, d in pairs)
     first = profile.name.split()[0] if profile.name else "there"
     out = [f"*Good morning, {first}* — briefing for {now:%a %d %b %Y}", ""]
@@ -44,6 +45,10 @@ def generate_briefing(
         out += ["", "*Blocked / suspicious* (do not click links)"] + [
             f"🛡️ {e.actor.name} <{e.actor.email_or_handle}>: {e.subject or e.body[:50]} — {', '.join(d.safety_flags[:3])}"
             for e, d in threats[:6]
+        ]
+    if review:
+        out += ["", f"*Needs manual review* ({len(review)}: agent error or LLM unavailable)"] + [
+            _line(e, d) for e, d in review[:6]
         ]
     if fyi:
         out += ["", f"*FYI* ({len(fyi)})"] + [f"• {e.actor.name}: {e.subject or e.body[:60]}" for e, _ in fyi[:5]]

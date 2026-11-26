@@ -79,7 +79,7 @@ def build_graph(
             c = llm.complete_json("classify", sys, usr, ClassifyOut, {"event": e, "profile": profile, "guard": g})
         except LLMError:
             c = heuristics.classify(e, profile, g)
-            upd["degraded"] = state.get("degraded", []) + ["classify:heuristic_fallback"]
+            upd["degraded"] = state.get("degraded", []) + ["classify:heuristic_fallback", "llm_degraded"]
         # Policy override: a scanner-confirmed threat can't be talked out of by the model.
         untrusted_injection = g.is_injection and e.actor.relationship in {"unknown", "vendor", "customer"}
         if (g.is_phishing or untrusted_injection) and c.category != "phishing":
@@ -119,7 +119,9 @@ def build_graph(
             )
         except LLMError:
             d = heuristics.draft(e, profile, c.action_type, state.get("context", []))
-            upd["degraded"] = state.get("degraded", []) + ["draft:heuristic_fallback"]
+            upd["degraded"] = list(
+                dict.fromkeys(state.get("degraded", []) + ["draft:heuristic_fallback", "llm_degraded"])
+            )
         return {**upd, "draft": d}
 
     def guard_out(state: TriageState) -> dict[str, Any]:

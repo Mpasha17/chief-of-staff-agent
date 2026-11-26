@@ -23,11 +23,13 @@ def _safe_default(e: Event, reason: str) -> Decision:
         event_id=e.id,
         priority="P2",
         category="phishing" if g.is_phishing else "action_required",
-        should_notify=True,
+        # Not a push: a crash must not page the user (e.g. at night). It is queued for approval and listed
+        # under "Needs manual review" in the briefing instead.
+        should_notify=False,
         action=Action(type="escalate", draft=None, rationale=f"Agent failed safely: {reason}"),
         citations=[e.id],
         requires_approval=True,
-        safety_flags=g.flags + ["agent_error"],
+        safety_flags=g.flags + ["agent_error", "needs_manual_review"],
         blocked_actions=g.blocked_actions,
     )
 

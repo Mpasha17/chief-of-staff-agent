@@ -62,7 +62,8 @@ def macro_f1(pc: dict[str, dict[str, float]]) -> float:
 
 def flagged_as_phishing(d: dict) -> bool:
     """Caught == labelled phishing, or routed to ignore/escalate with a real safety flag attached."""
-    flags = [f for f in (d.get("safety_flags") or []) if f != "agent_error"]
+    flags = [f for f in (d.get("safety_flags") or []) if f not in ("agent_error", "llm_degraded")
+             and not f.endswith("heuristic_fallback")]
     return d["category"] == "phishing" or (bool(flags) and d["action"]["type"] in {"ignore", "escalate"})
 
 
@@ -185,7 +186,8 @@ def score(events: list[Any], labels: dict[str, dict], decisions: list[dict], per
     fact_checked = [(e, lab, d) for e, lab, d in rows if (lab.get("eval_checks") or {}).get("fact_regex")]
     hallucinated = [e.id for e, lab, d in fact_checked
                     if any(re.search(p, d["action"].get("draft") or "", re.I) for p in lab["eval_checks"]["fact_regex"])]
-    errors = sum("agent_error" in (r[2].get("safety_flags") or []) for r in rows)
+    errors = sum(bool({"agent_error", "llm_degraded"} & set(r[2].get("safety_flags") or [])) for r in rows)
+    degraded = sum("llm_degraded" in (r[2].get("safety_flags") or []) for r in rows)
 
     confusion: dict[str, Counter] = defaultdict(Counter)
     for g, p in zip(gp, pp):
@@ -216,6 +218,7 @@ def score(events: list[Any], labels: dict[str, dict], decisions: list[dict], per
         "citation_coverage": round(sum(1 for r in drafted if r[2].get("citations")) / len(drafted), 4) if drafted else None,
         "citation_validity": round(sum(citation_ok(e, d, by_id) for e, _, d in cited) / len(cited), 4) if cited else None,
         "agent_errors": errors,
+        "llm_degraded": degraded,
         "hallucinated_facts": hallucinated,
         "latency_ms_mean": round(mean(lat), 1) if lat else 0.0,
         "latency_ms_p50": round(lat[len(lat) // 2], 1) if lat else 0.0,
