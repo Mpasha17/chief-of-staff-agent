@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    env_file: [.env]
+    ports: ["8000:8000"]
+    volumes: ["cosdata:/data"]
+    restart: unless-stopped
+  bot:
+    build: .
+    command: ["cos", "bot"]
+    env_file: [.env]
+    volumes: ["cosdata:/data"]
+    depends_on: [api]
+    restart: unless-stopped
+    healthcheck: { disable: true }
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "dashboard/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    env_file: [.env]
+    ports: ["8501:8501"]
+    volumes: ["cosdata:/data"]
+    depends_on: [api]
+    healthcheck: { disable: true }
+volumes:
+  cosdata: {}

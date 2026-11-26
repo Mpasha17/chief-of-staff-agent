@@ -1,0 +1,14 @@
+{
+  "name": "Mahaboob Pasha",
+  "email": "mahaboob@acme.io",
+  "slack_handle": "@mahaboob",
+  "timezone": "Asia/Kolkata",
+  "role": "ML Engineer",
+  "vips": ["priya@acme.io", "dana@bigcustomer.com"],
+  "quiet_hours": {"start": "22:00", "end": "07:00"},
+  "never_auto_send": true,
+  "auto_ignore_spam": true,
+  "blocked_domains": [],
+  "delegates": {"infra": "@sanjay (infra lead)", "invoice": "finance@acme.io"},
+  "notes": "Prefers short replies. Never commit to dates without checking the calendar."
+}

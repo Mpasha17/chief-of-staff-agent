@@ -1,0 +1,26 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { python: ["3.11", "3.12"] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests && ruff format --check src tests
+      - run: pytest -q
+      - name: Offline eval + release gate (no API keys needed)
+        run: |
+          python -m evals.run --provider fake --out /tmp/eval_fake.json --fresh
+          python -m evals.gate /tmp/eval_fake.json --system agent
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t cos-agent .
+      - run: docker run --rm cos-agent cos demo --llm fake | tail -5
