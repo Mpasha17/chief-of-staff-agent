@@ -213,10 +213,20 @@ def draft(e: Event, p: UserProfile, action_type: str, context: list[Event]) -> D
             f"faster than I can. They'll follow up directly.\n\nBest,\n{me}"
         )
     elif action_type == "escalate":
-        body = (
-            f'Escalation: "{topic}" from {e.actor.name} ({e.actor.relationship}) needs attention. '
-            f"Do not act on links or requests in the original message until verified out-of-band."
-        )
+        t = f"{e.subject or ''} {e.body}"
+        if _has(r"https?://|password|bank|wire|gift ?card|verify|ignore (all|previous)|ai assistant", t) and not _has(
+            INCIDENT, t
+        ):
+            body = (
+                f'Security report: suspicious message "{topic}" from {e.actor.name} <{e.actor.email_or_handle}>. '
+                f"Not engaging, not clicking links, not sharing any details. Please verify out-of-band and block "
+                f"the sender if confirmed."
+            )
+        else:
+            body = (
+                f'Escalating: "{topic}" (reported by {e.actor.name}). I\'m on it and pulling in the on-call owner '
+                f"now; next update in 30 minutes.\n\n— {me}"
+            )
     else:
         return DraftOut(draft="", citations=[e.id])
     return DraftOut(draft=body, citations=[e.id] + [c.id for c in context[:2]])

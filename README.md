@@ -31,6 +31,10 @@ cannot talk its way past, durable state, idempotent side effects, telemetry, and
 | **Brief** | Daily briefing: what needs you, calendar, blocked threats, FYI digest |
 | **Observe** | Per-step tokens, latency, list-price cost, provider fallbacks; REST `/metrics`, Streamlit dashboard |
 
+![Approval queue dashboard](docs/dashboard.png)
+
+*Streamlit approval queue (offline demo data). The same cards are pushed to Telegram with inline Approve / Edit / Reject buttons.*
+
 ## Architecture
 
 ```mermaid
