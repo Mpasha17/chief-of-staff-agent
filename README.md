@@ -189,7 +189,7 @@ python -m evals.report evals/results/*.json --out evals/RESULTS.md
 * The eval set is synthetic and small (122 events, one persona); numbers are a regression signal, not a benchmark.
 * The heuristic guard and the offline `FakeLLM` were developed with the eval set visible (there is no held-out split
   yet), so their scores are optimistic. LLM-provider scores use the same prompts for every model with no per-item tuning.
-* Regex-based injection detection will miss novel phrasings; a classifier (e.g. a fine-tuned small model) is on the roadmap.
+* Regex-based injection detection will miss novel phrasings; an ML classifier (e.g. Llama Prompt Guard 2, served free on Groq) as an extra layer is on the roadmap.
 * Gmail/Calendar/Slack adapters are implemented against the public REST APIs but exercised only through the
   fixture connector in CI (no live credentials in tests).
 * Memory is per-workspace BM25 over recent events, not long-term semantic memory.
@@ -197,6 +197,7 @@ python -m evals.report evals/results/*.json --out evals/RESULTS.md
 
 ## Roadmap
 
+- [ ] Llama Prompt Guard 2 as a second-opinion injection detector in `guard_in`
 - [ ] Held-out eval split + a second persona; LLM-as-judge for draft quality on every PR
 - [ ] Learn from edits: use approve/edit/reject history as preference data for drafting
 - [ ] Embedding memory (sqlite-vec) for long-horizon context; per-contact relationship inference
