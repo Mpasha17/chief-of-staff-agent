@@ -66,7 +66,9 @@ def cmd_triage(a: argparse.Namespace) -> int:
     from cos_agent.triage import triage
 
     events = load_events(a.path)
-    out = triage(events, _profile(a.profile), get_llm(a.llm), max_workers=a.workers)
+    auto_profile = Path(a.path) / "profile.json" if Path(a.path).is_dir() else None
+    prof = a.profile or (str(auto_profile) if auto_profile and auto_profile.exists() else None)
+    out = triage(events, _profile(prof), get_llm(a.llm), max_workers=a.workers)
     lines = [d.model_dump_json() for d in out]
     if a.out:
         Path(a.out).write_text("\n".join(lines) + "\n")
