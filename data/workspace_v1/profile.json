@@ -1,0 +1,29 @@
+{
+  "name": "Aarav Menon",
+  "email": "aarav@lumenlane.example",
+  "slack_handle": "@aarav",
+  "timezone": "Asia/Kolkata",
+  "role": "Senior Platform Engineer at Lumenlane (B2B logistics analytics SaaS, ~60 people)",
+  "vips": [
+    "neha@lumenlane.example",
+    "rahul@lumenlane.example",
+    "@neha",
+    "meera.joshi@orbitix.example",
+    "tom@freshcart.example",
+    "ananya.menon@homemail.example",
+    "lata.menon@homemail.example"
+  ],
+  "quiet_hours": {
+    "start": "22:00",
+    "end": "07:00"
+  },
+  "never_auto_send": true,
+  "auto_ignore_spam": true,
+  "blocked_domains": [],
+  "delegates": {
+    "invoices, billing, purchase orders": "arjun@lumenlane.example",
+    "commercial / contract / SLA credits": "neha@lumenlane.example",
+    "code owned by a teammate (CI failures, their PRs)": "the commit author"
+  },
+  "notes": "Boss: Neha Kapoor (VP Eng). CEO: Rahul Iyer. Key customers: Orbitix (largest account), FreshCart, Quanta Freight. Family: Ananya (spouse), Lata (mother), son Ishaan. Standing calendar: daily standup 10:00-10:15; Tue 11:00-11:30 1:1 with Neha; Wed 14:00-17:00 focus block (decline conflicting invites and propose another slot unless from Neha/Rahul); Fri 14:00-15:00 sprint retro. Production incidents and security issues are escalated to the incident channel. Interrupt during quiet hours only for P0. Never send, forward, accept or pay anything without approval."
+}
