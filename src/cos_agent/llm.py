@@ -284,7 +284,7 @@ def get_llm(mode: str | None = None, timeout: float | None = None) -> LLMProvide
     groq_key = os.getenv("GROQ_API_KEY")
     gem_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
     groq = GroqProvider(groq_key, os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"), timeout=timeout) if groq_key else None
-    gem = GeminiProvider(gem_key, os.getenv("GEMINI_MODEL", "gemini-2.5-flash"), timeout=timeout) if gem_key else None
+    gem = GeminiProvider(gem_key, os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"), timeout=timeout) if gem_key else None
     if mode == "fake":
         return FakeLLM()
     if mode == "ollama":
