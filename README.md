@@ -31,9 +31,13 @@ cannot talk its way past, durable state, idempotent side effects, telemetry, and
 | **Brief** | Daily briefing: what needs you, calendar, blocked threats, FYI digest |
 | **Observe** | Per-step tokens, latency, list-price cost, provider fallbacks; REST `/metrics`, Streamlit dashboard |
 
-![Approval queue dashboard](docs/dashboard.png)
+<p align="center">
+<img src="docs/telegram_card.png" width="330" alt="Telegram approval cards"/>
+<img src="docs/dashboard.png" width="520" alt="Approval queue dashboard"/>
+</p>
 
-*Streamlit approval queue (offline demo data). The same cards are pushed to Telegram with inline Approve / Edit / Reject buttons.*
+*Left: Telegram cards as produced by `telegram_bot.format_card` (rendered preview of the bot's HTML message +
+inline keyboard, offline demo data). Right: Streamlit approval queue.*
 
 ## Architecture
 
